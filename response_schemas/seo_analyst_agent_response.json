@@ -1,0 +1,70 @@
+{
+  "agent_name": "SEO Analyst Agent",
+  "agent_id": "698d73ba2b01b217a1400905",
+  "description": "Analyzes content for keyword optimization, meta descriptions, heading structure, readability scores, and provides actionable SEO recommendations",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "primary_keywords": [
+        "string"
+      ],
+      "secondary_keywords": [
+        "string"
+      ],
+      "meta_title": "string",
+      "meta_description": "string",
+      "heading_structure": {
+        "h1": "string",
+        "h2_suggestions": [
+          "string"
+        ],
+        "h3_suggestions": [
+          "string"
+        ]
+      },
+      "readability_score": "number",
+      "keyword_density": "number",
+      "seo_score": "number",
+      "recommendations": [
+        "string"
+      ],
+      "content_improvements": [
+        "string"
+      ],
+      "search_intent_match": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "primary_keywords": [
+        "sample string"
+      ],
+      "secondary_keywords": [
+        "sample string"
+      ],
+      "meta_title": "Optimized meta title (50-60 characters)",
+      "meta_description": "Optimized meta description (150-160 characters)",
+      "heading_structure": {
+        "h1": "Main H1 heading",
+        "h2_suggestions": [
+          "sample string"
+        ],
+        "h3_suggestions": [
+          "sample string"
+        ]
+      },
+      "readability_score": 0,
+      "keyword_density": 0,
+      "seo_score": 0,
+      "recommendations": [
+        "sample string"
+      ],
+      "content_improvements": [
+        "sample string"
+      ],
+      "search_intent_match": "Search intent classification (informational, transactional, navigational)"
+    }
+  }
+}

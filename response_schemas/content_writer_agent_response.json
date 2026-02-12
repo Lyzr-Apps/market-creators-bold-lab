@@ -1,0 +1,46 @@
+{
+  "agent_name": "Content Writer Agent",
+  "agent_id": "698d73a569a3b061a3965a66",
+  "description": "Creates marketing copy including blog posts, social captions, email content, and ad copy based on campaign brief and brand guidelines",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "content_type": "string",
+      "headline": "string",
+      "body": "string",
+      "cta": "string",
+      "platform_variations": {
+        "twitter": "string",
+        "linkedin": "string",
+        "instagram": "string",
+        "facebook": "string"
+      },
+      "word_count": "number",
+      "tone": "string",
+      "key_messages": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "content_type": "Type of content created (e.g., blog_post, social_caption, email, ad_copy)",
+      "headline": "Main title or subject line",
+      "body": "Main content text",
+      "cta": "Call-to-action text",
+      "platform_variations": {
+        "twitter": "Twitter-optimized version",
+        "linkedin": "LinkedIn-optimized version",
+        "instagram": "Instagram-optimized version",
+        "facebook": "Facebook-optimized version"
+      },
+      "word_count": 0,
+      "tone": "Tone of the content (e.g., professional, casual, persuasive)",
+      "key_messages": [
+        "sample string"
+      ]
+    }
+  }
+}

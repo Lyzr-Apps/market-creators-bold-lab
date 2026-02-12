@@ -1,0 +1,80 @@
+{
+  "agent_name": "Marketing Coordinator",
+  "agent_id": "698d73efb60f90ba9b01555c",
+  "description": "Orchestrates content, SEO, and graphics sub-agents; routes campaign briefs to appropriate specialists and aggregates final deliverables into cohesive marketing packages",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "campaign_name": "string",
+      "campaign_summary": "string",
+      "content_deliverables": {
+        "blog_posts": "number",
+        "social_captions": "number",
+        "emails": "number",
+        "ad_copy": "number"
+      },
+      "seo_optimization": {
+        "keywords_targeted": "number",
+        "seo_score_average": "number",
+        "meta_assets_created": "number"
+      },
+      "visual_assets": {
+        "social_graphics": "number",
+        "blog_headers": "number",
+        "promotional_banners": "number"
+      },
+      "total_assets_created": "number",
+      "campaign_readiness": "string",
+      "next_steps": [
+        "string"
+      ],
+      "sub_agent_coordination": {
+        "content_writer_status": "string",
+        "seo_analyst_status": "string",
+        "graphics_generator_status": "string"
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "campaign_name": "Name of the marketing campaign",
+      "campaign_summary": "Executive summary of the complete campaign package",
+      "content_deliverables": {
+        "blog_posts": 0,
+        "social_captions": 0,
+        "emails": 0,
+        "ad_copy": 0
+      },
+      "seo_optimization": {
+        "keywords_targeted": 0,
+        "seo_score_average": 0,
+        "meta_assets_created": 0
+      },
+      "visual_assets": {
+        "social_graphics": 0,
+        "blog_headers": 0,
+        "promotional_banners": 0
+      },
+      "total_assets_created": 0,
+      "campaign_readiness": "Campaign readiness status (ready_to_launch, needs_review, incomplete)",
+      "next_steps": [
+        "sample string"
+      ],
+      "sub_agent_coordination": {
+        "content_writer_status": "Status of Content Writer Agent tasks",
+        "seo_analyst_status": "Status of SEO Analyst Agent tasks",
+        "graphics_generator_status": "Status of Graphics Generator Agent tasks"
+      }
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}

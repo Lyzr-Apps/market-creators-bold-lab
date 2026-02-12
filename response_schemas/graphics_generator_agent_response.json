@@ -1,0 +1,48 @@
+{
+  "agent_name": "Graphics Generator Agent",
+  "agent_id": "698d73d0d004c59bab083a48",
+  "description": "Creates marketing visuals including social media graphics, blog headers, and promotional banners based on content themes and brand specifications",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "graphic_type": "string",
+      "platform": "string",
+      "dimensions": "string",
+      "design_elements": [
+        "string"
+      ],
+      "text_overlay": "string",
+      "color_scheme": [
+        "string"
+      ],
+      "style": "string",
+      "usage_notes": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "graphic_type": "Type of graphic created (e.g., social_media_post, blog_header, promotional_banner)",
+      "platform": "Target platform (Instagram, Facebook, Twitter, LinkedIn, blog, email)",
+      "dimensions": "Image dimensions (e.g., 1080x1080px, 1200x630px)",
+      "design_elements": [
+        "sample string"
+      ],
+      "text_overlay": "Text included in the graphic",
+      "color_scheme": [
+        "sample string"
+      ],
+      "style": "Design style (e.g., modern, minimalist, bold, corporate)",
+      "usage_notes": "Recommendations for using the graphic"
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}

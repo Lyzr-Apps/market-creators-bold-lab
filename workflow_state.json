@@ -1,0 +1,134 @@
+{
+  "workflow_name": "Marketing Command Center",
+  "workflow_type": "manager_subagent",
+  "created_at": "2026-02-12",
+  "agents": {
+    "manager": {
+      "agent_id": "698d73efb60f90ba9b01555c",
+      "agent_name": "Marketing Coordinator",
+      "agent_type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.3,
+      "top_p": 1,
+      "capabilities": ["text_output", "manager_coordination"],
+      "response_schema_file": "response_schemas/marketing_coordinator_response.json"
+    },
+    "sub_agents": [
+      {
+        "agent_id": "698d73a569a3b061a3965a66",
+        "agent_name": "Content Writer Agent",
+        "agent_type": "sub_agent",
+        "provider": "OpenAI",
+        "model": "gpt-4o",
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "capabilities": ["text_output", "content_creation"],
+        "response_schema_file": "response_schemas/content_writer_agent_response.json"
+      },
+      {
+        "agent_id": "698d73ba2b01b217a1400905",
+        "agent_name": "SEO Analyst Agent",
+        "agent_type": "sub_agent",
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "top_p": 1,
+        "capabilities": ["text_output", "seo_analysis"],
+        "response_schema_file": "response_schemas/seo_analyst_agent_response.json"
+      },
+      {
+        "agent_id": "698d73d0d004c59bab083a48",
+        "agent_name": "Graphics Generator Agent",
+        "agent_type": "sub_agent",
+        "provider": "OpenAI",
+        "model": "gpt-4o",
+        "temperature": 0.5,
+        "top_p": 0.9,
+        "capabilities": ["image_output", "visual_design"],
+        "image_output_config": {
+          "model": "gemini/gemini-3-pro-image-preview",
+          "credential_id": "lyzr_google"
+        },
+        "response_schema_file": "response_schemas/graphics_generator_agent_response.json"
+      }
+    ]
+  },
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Campaign Brief Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "marketing_coordinator_manager",
+        "type": "Agent",
+        "label": "Marketing Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "698d73efb60f90ba9b01555c"
+      },
+      {
+        "id": "content_writer_agent",
+        "type": "Agent",
+        "label": "Content Writer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698d73a569a3b061a3965a66"
+      },
+      {
+        "id": "seo_analyst_agent",
+        "type": "Agent",
+        "label": "SEO Analyst Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698d73ba2b01b217a1400905"
+      },
+      {
+        "id": "graphics_generator_agent",
+        "type": "Agent",
+        "label": "Graphics Generator Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698d73d0d004c59bab083a48"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Campaign Assets Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "marketing_coordinator_manager"
+      },
+      {
+        "source": "marketing_coordinator_manager",
+        "target": "content_writer_agent"
+      },
+      {
+        "source": "marketing_coordinator_manager",
+        "target": "seo_analyst_agent"
+      },
+      {
+        "source": "marketing_coordinator_manager",
+        "target": "graphics_generator_agent"
+      },
+      {
+        "source": "content_writer_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "seo_analyst_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "graphics_generator_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "total_agents": 4,
+  "knowledge_bases": [],
+  "schedules": []
+}
